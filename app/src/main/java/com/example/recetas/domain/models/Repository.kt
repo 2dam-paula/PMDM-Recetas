@@ -1,7 +1,7 @@
 package com.example.recetas.domain.models
 
 object Repository {
-    val listRecetas: List<Receta> = listOf(
+    val listRecetas: MutableList<Receta> = mutableListOf(
         Receta("Tarta de queso al horno", "Postres", "50 min", "Fácil", "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?w=600"),
         Receta("Brownie de chocolate", "Postres", "35 min", "Fácil", "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?w=600"),
         Receta("Tiramisú clásico", "Postres", "30 min", "Media", "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?w=600"),

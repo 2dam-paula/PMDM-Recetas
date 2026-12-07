@@ -14,4 +14,20 @@ class DaoRecetas private constructor() : InterfaceDao{
 
     override fun getDataRecetas(): List<Receta> = Repository.listRecetas
 
+    override fun addReceta(receta: Receta) {
+        Repository.listRecetas.add(receta)
+    }
+
+    override fun updateReceta(pos: Int, receta: Receta) {
+        if (pos in Repository.listRecetas.indices) {
+            Repository.listRecetas[pos] = receta
+        }
+    }
+
+    override fun deleteReceta(pos: Int) {
+        if (pos in Repository.listRecetas.indices) {
+            Repository.listRecetas.removeAt(pos)
+        }
+    }
+
 }

@@ -28,7 +28,7 @@ class LoginActivity : AppCompatActivity() {
         val user = binding.editUsuario.text.toString().trim()
         val pass = binding.editPass.text.toString().trim()
         val passRepeat = binding.editPassRepeat.text.toString().trim()
-/*
+
         // No campos vacíos
         if (user.isEmpty() || pass.isEmpty() || passRepeat.isEmpty()) {
             Toast.makeText(this, "Rellena todos los campos", Toast.LENGTH_SHORT).show()
@@ -50,11 +50,7 @@ class LoginActivity : AppCompatActivity() {
             finish()
         } else {
             Toast.makeText(this, "Usuario y/o contraseña incorrectos", Toast.LENGTH_SHORT).show()
-        }*/
-
-        val intent = Intent(this, MainActivity::class.java)
-        startActivity(intent)
-        finish()
+        }
     }
 
     private fun isLogin(user: String, pass: String): Boolean {

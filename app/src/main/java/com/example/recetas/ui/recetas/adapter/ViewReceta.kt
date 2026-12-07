@@ -2,6 +2,7 @@ package com.example.recetas.ui.recetas.adapter
 
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
+import com.example.recetas.R
 import com.example.recetas.databinding.ItemRecetaBinding
 import com.example.recetas.domain.models.Receta
 
@@ -17,9 +18,11 @@ class ViewReceta(
         binding.txtviewTime.text = receta.time
         binding.txtviewDifficulty.text = receta.difficulty
 
-        Glide
-            .with(itemView.context)
+        Glide.with(itemView.context)
             .load(receta.image)
+            .placeholder(R.drawable.cocina)
+            .error(R.drawable.cocina)
+            .fallback(R.drawable.cocina)
             .centerCrop()
             .into(binding.ivReceta)
 
