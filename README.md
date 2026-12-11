@@ -2,14 +2,23 @@
 
 Aplicación Android nativa desarrollada en **Kotlin** para la gestión de recetas y exploración por categorías. Implementa autenticación de usuario, navegación mediante **Navigation Component** (`DrawerLayout` + `BottomNavigationView` + `Toolbar`) y operaciones **CRUD** completas sobre `RecyclerView`.
 
-## Funcionalidades
+## Historial de cambios y evolución
 
-- **Login y sesión:** Validación de campos obligatorios, verificación de doble contraseña y envío del usuario activo mediante `Intent` para mostrarlo en la cabecera del menú lateral.
-- **Navegación integrada:** Sincronización de `NavController` con menú lateral desplegable (Drawer), barra de navegación inferior (`BottomNavigationView`), barra superior (`Toolbar`) y cierre de sesión.
-- **Pantalla principal (Home):** Distribución proporcional `20% / 80%` con `ConstraintLayout`:
-    - **Carrusel horizontal de categorías:** `RecyclerView` horizontal con imagen y título propios por categoría.
-    - **Listado de recetas:** `RecyclerView` vertical con tarjetas personalizadas y botones para **añadir**, **editar** y **eliminar** recetas mediante diálogos.
-- **Secciones adicionales:** Pantallas de **Perfil** y **Acerca de** accesibles desde los menús de navegación.
+- **v1.1 — Estructura base del proyecto:**
+    - Configuración inicial de la aplicación, modelo de datos (`Receta`), repositorio (`Repository`) y listado base en `RecyclerView`.
+- **v1.2 — CRUD completo y doble listado:**
+    - Implementación de operaciones `get`, `add`, `update` y `delete` en `DaoRecetas` mediante `DialogFragments` personalizados.
+    - Incorporación de doble listado (carrusel horizontal de categorías y listado vertical de recetas).
+- **Actualización final — Navegación multi-componente, login y rediseño visual:**
+    - Creación de `LoginActivity` con validación de campos, doble contraseña y envío del usuario activo mediante `Intent` a `MainActivity`.
+    - Integración de `Navigation Component` (`nav_graph.xml`) sincronizando `NavController` con `DrawerLayout` (cabecera dinámica y cierre de sesión), `BottomNavigationView` y `Toolbar`, añadiendo los fragmentos de `Perfil` y `Acerca de`.
+    - Ajuste proporcional `20% / 80%` en `HomeFragment`, carga de imágenes propias por categoría (`Pair<String, Int>`) y rediseño moderno de las tarjetas (`item_receta.xml`).
+
+## Funcionalidades principales
+
+- **Login y sesión:** Validación de credenciales (`admin` / `1234`), actualización dinámica de `nav_header.xml` con el usuario conectado y cierre de sesión funcional.
+- **Navegación integrada:** Acceso fluido entre **Inicio**, **Perfil** y **Acerca de** desde el menú lateral desplegable, la barra inferior y la barra superior.
+- **Exploración y CRUD de recetas:** Carrusel horizontal de categorías en la parte superior y listado vertical con creación, edición y eliminación de recetas mediante diálogos.
 
 ## Tecnologías
 
@@ -21,7 +30,7 @@ Aplicación Android nativa desarrollada en **Kotlin** para la gestión de receta
 
     app/src/main/
     ├── java/com/example/recetas/
-    │   ├── data/               # Fuente de datos de recetas
+    │   ├── data/               # DaoRecetas, InterfaceDao y Repository
     │   ├── domain/             # Modelo de datos (Receta)
     │   └── ui/
     │       ├── categorias/     # CategoriasFragment y AdapterCategoria
