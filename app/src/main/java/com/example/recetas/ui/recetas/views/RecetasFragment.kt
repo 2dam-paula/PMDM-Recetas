@@ -8,6 +8,10 @@ import androidx.fragment.app.Fragment
 import com.example.recetas.databinding.FragmentRecetasBinding
 import com.example.recetas.ui.recetas.controller.Controller
 
+/**
+ * Fragmento que gestiona el listado principal de recetas y las acciones CRUD
+ * (creación, edición y eliminación) mediante diálogos interactivos.
+ */
 class RecetasFragment : Fragment() {
 
     lateinit var binding: FragmentRecetasBinding

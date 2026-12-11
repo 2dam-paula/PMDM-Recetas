@@ -6,4 +6,12 @@
     </style>
 
     <style name="Theme.Recetas" parent="Base.Theme.Recetas" />
+
+    <style name="Theme.Recetas.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.Recetas.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+    <style name="Theme.Recetas.PopupOverlay" parent="ThemeOverlay.AppCompat.Light" />
 </resources>

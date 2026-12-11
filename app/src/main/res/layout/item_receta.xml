@@ -1,93 +1,129 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginHorizontal="16dp"
     android:layout_marginVertical="8dp"
-    app:cardCornerRadius="30dp"
-    app:cardElevation="10dp">
+    app:cardCornerRadius="20dp"
+    app:cardElevation="6dp"
+    app:strokeWidth="1dp"
+    app:strokeColor="#33FFFFFF">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:padding="10dp">
 
-        <ImageView
-            android:id="@+id/iv_receta"
-            android:layout_width="150dp"
-            android:layout_height="150dp"
-            android:background="#033dfc"
-            android:scaleType="centerCrop"
+        <!-- Foto con esquinas redondeadas -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/card_img_container"
+            android:layout_width="115dp"
+            android:layout_height="115dp"
+            app:cardCornerRadius="16dp"
+            app:cardElevation="0dp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintTop_toTopOf="parent">
 
+            <ImageView
+                android:id="@+id/iv_receta"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"
+                tools:src="@drawable/tarta" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Título de la receta alineado a la izquierda -->
         <TextView
             android:id="@+id/txtview_name"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="Name Text"
-            android:textSize="16sp"
+            android:layout_marginStart="14dp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="17sp"
             android:textStyle="bold"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@+id/iv_receta"
-            app:layout_constraintTop_toTopOf="parent" />
+            app:layout_constraintStart_toEndOf="@id/card_img_container"
+            app:layout_constraintTop_toTopOf="@id/card_img_container"
+            tools:text="Tarta de queso al horno" />
 
+        <!-- Categoría con estilo etiqueta/badge -->
         <TextView
             android:id="@+id/txtview_category"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:textColor="#6200EE"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_receta"
+            android:layout_marginTop="4dp"
+            android:background="#26BB86FC"
+            android:paddingHorizontal="8dp"
+            android:paddingVertical="2dp"
+            android:textColor="#D0BCFF"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            app:layout_constraintStart_toStartOf="@id/txtview_name"
             app:layout_constraintTop_toBottomOf="@id/txtview_name"
-            tools:text="Cuchara" />
+            tools:text="Tartas" />
 
+        <!-- Tiempo y Dificultad en fila -->
         <TextView
             android:id="@+id/txtview_time"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#3700B3"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_receta"
+            android:layout_marginTop="8dp"
+            android:textColor="#CAC4D0"
+            android:textSize="13sp"
+            app:layout_constraintStart_toStartOf="@id/txtview_name"
             app:layout_constraintTop_toBottomOf="@id/txtview_category"
             tools:text="50 min" />
+
+        <TextView
+            android:id="@+id/txtview_separator"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="6dp"
+            android:text="•"
+            android:textColor="#CAC4D0"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtview_time"
+            app:layout_constraintStart_toEndOf="@id/txtview_time" />
 
         <TextView
             android:id="@+id/txtview_difficulty"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:textColor="#3700B3"
-            android:textSize="16sp"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_receta"
-            app:layout_constraintTop_toBottomOf="@id/txtview_time"
+            android:textColor="#CAC4D0"
+            android:textSize="13sp"
+            app:layout_constraintBaseline_toBaselineOf="@id/txtview_time"
+            app:layout_constraintStart_toEndOf="@id/txtview_separator"
             tools:text="Fácil" />
 
+        <!-- Botón Editar (mismo ID btn_edit) -->
         <ImageView
             android:id="@+id/btn_edit"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="6dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:layout_marginEnd="8dp"
+            android:background="#26BB86FC"
+            android:padding="7dp"
             android:src="@drawable/ic_edit"
-            app:layout_constraintStart_toEndOf="@id/iv_receta"
-            app:layout_constraintTop_toBottomOf="@id/txtview_difficulty" />
+            app:layout_constraintBottom_toBottomOf="@id/card_img_container"
+            app:layout_constraintEnd_toStartOf="@id/btn_delete"
+            app:tint="#D0BCFF" />
 
+        <!-- Botón Eliminar (mismo ID btn_delete) -->
         <ImageView
             android:id="@+id/btn_delete"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="24dp"
-            android:layout_marginTop="6dp"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="#26F2B8B5"
+            android:padding="7dp"
             android:src="@drawable/ic_delete"
-            app:layout_constraintStart_toEndOf="@id/btn_edit"
-            app:layout_constraintTop_toBottomOf="@id/txtview_difficulty" />
+            app:layout_constraintBottom_toBottomOf="@id/card_img_container"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:tint="#F2B8B5" />
 
     </androidx.constraintlayout.widget.ConstraintLayout>
 
-</androidx.cardview.widget.CardView>
+</com.google.android.material.card.MaterialCardView>

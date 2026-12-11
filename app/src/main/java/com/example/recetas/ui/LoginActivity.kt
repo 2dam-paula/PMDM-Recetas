@@ -6,6 +6,10 @@ import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.example.recetas.databinding.ActivityLoginBinding
 
+/**
+ * Actividad inicial encargada de gestionar la autenticación del usuario.
+ * Valida las credenciales introducidas y redirige a [MainActivity] enviando el nombre de usuario.
+ */
 class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
